@@ -73,6 +73,7 @@ public class AskService {
 
     // Same pipeline, but the answer is pushed to onToken as it is written.
     // The returned model has the full answer and the cited sources (known only at the end).
+    // this is just for testing the protection and safety rule of a branch
     public AskAnswerModel askStreaming(String question, Consumer<String> onToken) {
         String q = question.strip();
         List<SearchResultModel> hits = retrieveHits(q);
