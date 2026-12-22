@@ -8,6 +8,9 @@ RUN mvn -B -q clean package -DskipTests
 
 # ---- runtime stage ----
 FROM eclipse-temurin:21-jre-noble
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends --only-upgrade login passwd \
+    && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 RUN useradd -r -u 1001 appuser
 COPY --from=build /app/target/*.jar app.jar
